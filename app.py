@@ -22,7 +22,7 @@ poke_lang()
                print(item['name'][language])
 poke_type()  """
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
-def poke_search():
+""" def poke_search():
      pokemon_search = input('search for pokemon (Ex. if "Char" return Charmander, Charmeleon and Charizard) - ')
      found = False
      for pokemon in data:
@@ -32,11 +32,19 @@ def poke_search():
                found = True
      if not found:
           print("No Pokemon found")
-poke_search()
+poke_search() """
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
-""" def poke_type():
-     pokemon_type_search = input('search for pokemons type - ')
-     pokemon_type_search = pokemon_type_search.lower()
-     for pokemon in data:
+import json 
+moves=open("./moves.json", encoding="utf8")
+poke_moves=json.load(moves)
 
-poke_type() """
+def poke_move_types():
+     found = False
+     pokemon_move=input('what pokemon do u wanna see their moves according to their type - ')
+     for pokemon in data:
+          if pokemon_move.lower() in pokemon['name'][language].lower():
+               print(pokemon['type'])
+               found = True
+     if not found:
+          print('No Pokemon found or type found')
+poke_move_types() 
