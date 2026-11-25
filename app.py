@@ -43,7 +43,9 @@ def poke_move_types():
      pokemon_move=input('what pokemon do u wanna see their moves according to their type - ')
      for pokemon in data:
           if pokemon_move.lower() in pokemon['name'][language].lower():
-               print(pokemon['type'])
+               for move in poke_moves:
+                    if pokemon[type] == move['type']:
+                         print(move['name'])
                found = True
      if not found:
           print('No Pokemon found or type found')
