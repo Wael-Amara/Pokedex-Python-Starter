@@ -45,8 +45,11 @@ def poke_move_types():
           if pokemon_move.lower() == pokemon['name'][language].lower():
                print
                for move in poke_moves:
-                    if pokemon['type'] == move['type']:
-                         print(move['name'])
+                    if pokemon['type'][0] == move['type']:
+                         print(move['ename'])
+                         if len(pokemon['type']) == 2:
+                              if pokemon['type'][1] == move['type']:
+                                   print(move['ename'])
                found = True
      if not found:
           print('No Pokemon found or type found')
